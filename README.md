@@ -30,7 +30,7 @@ npm install github:mdsazzad0002/deng_ui_d#v0.1.0
 ```
 
 ```bash
-composer config repositories.dengrweb-ui vcs https://github.com/mdsazzad0002/deng_ui_d
+composer config repositories.dengrweb-ui git https://github.com/mdsazzad0002/deng_ui_d.git
 composer require dengrweb/ui:^0.1
 ```
 
