@@ -179,6 +179,12 @@ const extensionStore = () => {
     return [extension.chrome, `Add to ${browser}`];
 };
 
+/**
+ * LazyTime Helper puts these two elements in every page it runs on: its download buttons,
+ * and the style of its ad blocker. Keep the ids the same in the extension's content.js and adblock.js.
+ */
+const extensionInstalled = () => document.querySelector('#lazytime-saver, #lazytime-adblock') !== null;
+
 const extensionCard = () => {
     const [store, label] = extensionStore();
     return el('section', { class: 'extension', 'aria-label': extension.name },
@@ -316,6 +322,8 @@ class DengrApps extends ServiceList {
         // Still locked when reopened before the last close event arrived.
         if (!this.#locked) this.#overflow = document.documentElement.style.overflow;
         this.#locked = true;
+        // Asked on opening, because the extension adds its elements while the page loads.
+        this.shadowRoot.querySelector('.extension').hidden = extensionInstalled();
         document.documentElement.style.overflow = 'hidden';
         this.shadowRoot.querySelector('.trigger').setAttribute('aria-expanded', 'true');
         dialog.showModal();

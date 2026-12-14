@@ -94,7 +94,9 @@ Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, 
 
 ## The browser extension
 
-`<dengr-apps>` shows LazyTime Helper under the services, with what it does and a button for the visitor's browser: the Chrome Web Store for Chrome, Edge, Brave and Opera, Firefox Add-ons for Firefox, and the help page for browsers that cannot install it. Edit `extension` at the top of `dengr-ui.js` to change the text or the links.
+`<dengr-apps>` shows LazyTime Helper under the services, with what it does and a button for the visitor's browser: the Chrome Web Store for Chrome, Edge, Brave and Opera, Firefox Add-ons for Firefox, and the help page for browsers that cannot install it. The card is hidden when the extension is already installed: the extension leaves `#lazytime-saver` or `#lazytime-adblock` in the page, and the panel looks for them when it opens.
+
+Edit `extension` at the top of `dengr-ui.js` to change the text or the links.
 
 ## Signing in
 
