@@ -164,7 +164,7 @@ const tile = (service) => {
     const logo = service.logo && webUrl(service.logo);
     const icon = el('span', { class: logo ? 'icon logo' : 'icon' }, logo ? el('img', { src: logo.href, alt: '' }) : Object.hasOwn(icons, service.icon ?? '') ? svg(service.icon) : initials(service.name));
     icon.style.setProperty('--tile', service.color || '#64748b');
-    return el('li', {}, el('a', { class: 'tile', href: url.href, title: service.description, 'aria-current': url.origin === location.origin ? 'page' : null },
+    return el('li', {}, el('a', { class: 'tile', href: url.href, target: '_blank', rel: 'noopener', title: service.description, 'aria-current': url.origin === location.origin ? 'page' : null },
         icon, el('span', { class: 'name' }, service.name), service.description ? el('span', { class: 'desc' }, service.description) : null));
 };
 
@@ -190,7 +190,7 @@ const extensionCard = () => {
     return el('section', { class: 'extension', 'aria-label': extension.name },
         el('div', { class: 'about' }, el('span', { class: 'icon' }, svg('extension')), el('div', {}, el('h3', {}, extension.name), el('p', {}, extension.description))),
         el('ul', {}, ...extension.benefits.map((benefit) => el('li', {}, svg('check'), el('span', {}, benefit)))),
-        el('a', { class: 'get', href: store }, label));
+        el('a', { class: 'get', href: store, target: '_blank', rel: 'noopener' }, label));
 };
 
 // Lists loaded with src="" are fetched once per page, however many elements use them.
@@ -304,7 +304,7 @@ class DengrApps extends ServiceList {
         search.addEventListener('submit', (event) => {
             event.preventDefault();
             const query = input.value.trim();
-            if (query) location.href = `${SEARCH_URL}?q=${encodeURIComponent(query)}`;
+            if (query) window.open(`${SEARCH_URL}?q=${encodeURIComponent(query)}`, '_blank', 'noopener');
             else input.focus();
         });
         // Outside the shadow root a key press does not look like typing, so it could set off the page's shortcuts.
