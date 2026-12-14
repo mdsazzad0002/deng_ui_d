@@ -10,6 +10,27 @@ The Dengrweb services switcher and sign-in button, for any website. They are sta
 
 Open `demo.html` through a local web server to see all three.
 
+## Where this sits next to `dengrweb/dauth`
+
+The two packages are installed together in most apps, so each thing lives in **one** of them only:
+
+| | `dengrweb/ui` (this package) | `dengrweb/dauth` |
+| --- | --- | --- |
+| The switcher and sign-in **button** | `<dengr-apps>`, `<dengr-services>`, `<dengr-signin>` | — (its `<DAppSwitcher>` and `<DSignInButton>` are superseded by these) |
+| The **services list** | the `services` array in `dengr-ui.js`, or a JSON URL given as `src` | — (its `config/dauth.php` copy is only for apps still on the Vue components) |
+| Signing in: routes, OAuth, users, sessions | — | all of it |
+| The `dauth` Inertia prop and `useDAuth()` | — | all of it |
+
+So an app takes its **UI from here** and its **auth from `dengrweb/dauth`**, and nothing is defined twice. Keeping
+a second list in `config/dauth.php` is what let the two drift apart before: Ads was added here and was missing there.
+
+Where the list must come from the server instead of this file, serve it as JSON and point the tag at it, rather
+than copying it into the app:
+
+```html
+<dengr-apps src="/dengr/services.json"></dengr-apps>
+```
+
 ## Plain HTML, Blade or WordPress
 
 Copy `dengr-ui.js` to the site's public folder, then:
