@@ -4,7 +4,7 @@ The Dengrweb services switcher and sign-in button, for any website. They are sta
 
 | Tag | What it shows |
 | --- | --- |
-| `<dengr-apps>` | Grid button that opens the list of services, a search box for dengrweb.com and the LazyTime Helper extension |
+| `<dengr-apps>` | Grid button that opens the list of services, a search box for dengrweb.com, the support contacts and the LazyTime Helper extension |
 | `<dengr-services>` | The same list, directly on the page (home page, footer) |
 | `<dengr-signin>` | "Sign in with Dengrweb Accounts" button |
 
@@ -90,9 +90,13 @@ To change every site at once, put the list in one JSON file and point each tag t
 [{ "name": "Mail", "description": "Your mailbox", "url": "https://mail.example.com", "icon": "mail", "color": "#e11d48" }]
 ```
 
-Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, calendar, building, download. Or set `logo` to an image URL.
+Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, calendar, building, download, phone. Or set `logo` to an image URL.
 
 Services, search results and the extension store open in a new tab. The sign-in button stays in the same tab.
+
+## Support
+
+`<dengr-apps>` shows the support email and hotline under the services. Edit `support` at the top of `dengr-ui.js` to change them.
 
 ## The browser extension
 

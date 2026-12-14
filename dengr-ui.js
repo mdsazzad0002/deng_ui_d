@@ -23,6 +23,12 @@ export const services = [
 /** Where the search box in <dengr-apps> sends what was typed. */
 const SEARCH_URL = 'https://dengrweb.com/search';
 
+/** How to reach support, shown under the services in <dengr-apps>. */
+const support = [
+    { name: 'Technical support', value: 'info@dengrweb.com', url: 'mailto:info@dengrweb.com', icon: 'mail' },
+    { name: 'General hotline', value: '+880 1568-011083', url: 'tel:+8801568011083', icon: 'phone' },
+];
+
 /** The browser extension shown under the services in <dengr-apps>. */
 const extension = {
     name: 'LazyTime Helper',
@@ -50,6 +56,7 @@ export const icons = {
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/>',
     download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+    phone: '<path d="M21 16.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 2.5 5.2A2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.2l.7 3a1.5 1.5 0 0 1-.4 1.4L7.8 10a14 14 0 0 0 6.2 6.2l1.4-1.5a1.5 1.5 0 0 1 1.4-.4l3 .7a1.5 1.5 0 0 1 1.2 1.5Z"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     extension: '<path d="M9 4.5a2.5 2.5 0 0 1 5 0V6h4a1 1 0 0 1 1 1v4h.5a2.5 2.5 0 0 1 0 5H19v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4h1.5a2.5 2.5 0 0 0 0-5H4V7a1 1 0 0 1 1-1h4Z"/>',
@@ -117,6 +124,14 @@ dialog .list { border: 1px solid var(--line); border-radius: 1.375rem; backgroun
 dialog .desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog .tile { position: relative; }
 
+.support { margin-top: .75rem; border: 1px solid var(--line); border-radius: 1.375rem; background: var(--card); padding: .375rem; box-shadow: var(--shadow); }
+.support h3 { padding: .625rem .75rem .375rem; font-size: .875rem; line-height: 1.25rem; }
+.contact { display: flex; align-items: center; gap: .75rem; border-radius: 1rem; padding: .5rem .75rem; color: var(--ink); text-decoration: none; transition: background-color .15s; }
+.contact:hover { background: var(--hover); }
+.contact > svg { width: 20px; height: 20px; flex-shrink: 0; color: #10b981; }
+.contact span { display: block; font-size: .75rem; line-height: 1.125rem; color: var(--muted); }
+.contact strong { display: block; font-size: .875rem; font-weight: 600; line-height: 1.25rem; overflow-wrap: anywhere; }
+
 /* Sits at the bottom of the panel when there is room to spare. */
 .body::before { content: ''; order: 1; flex: 1 0 .75rem; }
 .extension { order: 2; border-radius: 1.375rem; background: #063d2e; padding: 1.125rem; color: #fff; }
@@ -172,6 +187,9 @@ const tile = (service) => {
     return el('li', {}, el('a', { class: 'tile', href: url.href, target: '_blank', rel: 'noopener', title: service.description, 'aria-current': url.origin === location.origin ? 'page' : null },
         icon, el('span', { class: 'name' }, service.name), service.description ? el('span', { class: 'desc' }, service.description) : null));
 };
+
+const supportCard = () => el('section', { class: 'support', 'aria-label': 'Support' }, el('h3', {}, 'Support'),
+    ...support.map(({ name, value, url, icon }) => el('a', { class: 'contact', href: url }, svg(icon), el('div', {}, el('span', {}, name), el('strong', {}, value)))));
 
 /** The store for this browser, and the text of the button that goes there. */
 const extensionStore = () => {
@@ -302,7 +320,7 @@ class DengrApps extends ServiceList {
         const input = el('input', { type: 'text', placeholder: 'Search dengrweb.com', 'aria-label': 'Search dengrweb.com', autocomplete: 'off', enterkeyhint: 'search' });
         const search = el('form', { class: 'search', role: 'search' }, svg('search'), input, el('button', { type: 'submit', 'aria-label': 'Search' }, svg('arrow')));
         const dialog = el('dialog', { 'aria-label': heading, tabindex: '-1' },
-            el('header', {}, el('h2', {}, heading), close), search, el('div', { class: 'body' }, el('div', { class: 'list' }), extensionCard()));
+            el('header', {}, el('h2', {}, heading), close), search, el('div', { class: 'body' }, el('div', { class: 'list' }), supportCard(), extensionCard()));
         trigger.addEventListener('click', () => this.open());
         close.addEventListener('click', () => dialog.close());
         // Not a plain form action: a site's form-action policy could block that.
