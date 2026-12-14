@@ -15,6 +15,9 @@ export const services = [
     { key: 'panel', name: 'dPanel', description: 'Hosting control panel', url: 'https://dpanel.dengrweb.com', icon: 'panel', color: '#2563eb' },
     { key: 'lazytime', name: 'LazyTime', description: 'Watch and share videos', url: 'https://lazytime.dengrweb.com', icon: 'video', color: '#dc2626' },
     { key: 'about', name: 'About', description: 'Software solutions', url: 'https://about.dengrweb.com', icon: 'code', color: '#7c3aed' },
+    { key: 'bdsoft', name: 'BD Soft', description: 'POS and business software', url: 'https://bdsofttechnology.com', icon: 'building', color: '#1e5a9e' },
+    { key: 'products', name: 'Products', description: 'Software for every business', url: 'https://bdsofttechnology.com/products', icon: 'shop', color: '#db2777' },
+    { key: 'downloads', name: 'Downloads', description: 'Free software and drivers', url: 'https://portal.likesoftbd.com/downloads', icon: 'download', color: '#4f46e5' },
 ];
 
 /** Where the search box in <dengr-apps> sends what was typed. */
@@ -45,6 +48,8 @@ export const icons = {
     code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
     video: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5Z"/>',
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/>',
+    download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     extension: '<path d="M9 4.5a2.5 2.5 0 0 1 5 0V6h4a1 1 0 0 1 1 1v4h.5a2.5 2.5 0 0 1 0 5H19v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4h1.5a2.5 2.5 0 0 0 0-5H4V7a1 1 0 0 1 1-1h4Z"/>',

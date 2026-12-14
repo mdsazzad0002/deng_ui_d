@@ -90,7 +90,7 @@ To change every site at once, put the list in one JSON file and point each tag t
 [{ "name": "Mail", "description": "Your mailbox", "url": "https://mail.example.com", "icon": "mail", "color": "#e11d48" }]
 ```
 
-Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, calendar. Or set `logo` to an image URL.
+Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, calendar, building, download. Or set `logo` to an image URL.
 
 Services, search results and the extension store open in a new tab. The sign-in button stays in the same tab.
 
