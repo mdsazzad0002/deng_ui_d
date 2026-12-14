@@ -4,7 +4,7 @@ The Dengrweb services switcher and sign-in button, for any website. They are sta
 
 | Tag | What it shows |
 | --- | --- |
-| `<dengr-apps>` | Grid button that opens the list of services |
+| `<dengr-apps>` | Grid button that opens the list of services, a search box for dengrweb.com and the LazyTime Helper extension |
 | `<dengr-services>` | The same list, directly on the page (home page, footer) |
 | `<dengr-signin>` | "Sign in with Dengrweb Accounts" button |
 
@@ -91,6 +91,10 @@ To change every site at once, put the list in one JSON file and point each tag t
 ```
 
 Icons: ads, accounts, panel, mail, chat, cloud, shop, docs, chart, code, video, calendar. Or set `logo` to an image URL.
+
+## The browser extension
+
+`<dengr-apps>` shows LazyTime Helper under the services, with what it does and a button for the visitor's browser: the Chrome Web Store for Chrome, Edge, Brave and Opera, Firefox Add-ons for Firefox, and the help page for browsers that cannot install it. Edit `extension` at the top of `dengr-ui.js` to change the text or the links.
 
 ## Signing in
 
