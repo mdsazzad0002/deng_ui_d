@@ -68,13 +68,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .trigger:hover, .trigger[aria-expanded=true] { background: var(--hover); color: var(--ink); }
 .trigger svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 
-dialog { position: fixed; inset: .75rem .75rem auto auto; width: 23.5rem; max-width: none; height: auto; max-height: calc(100dvh - 1.5rem); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1.75rem; background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px -12px rgb(5 25 18 / .35); transform-origin: top right; opacity: 0; transform: translateY(-.5rem) scale(.96); transition: opacity .2s, transform .28s cubic-bezier(.2, .9, .3, 1), overlay .28s allow-discrete, display .28s allow-discrete; }
-dialog[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+dialog { position: fixed; inset: 0 0 0 auto; width: min(100%, 24rem); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 1.5rem 0 0 1.5rem; background: var(--surface); color: var(--ink); box-shadow: -24px 0 64px -12px rgb(5 25 18 / .3); transform: translateX(100%); transition: transform .32s cubic-bezier(.32, .72, 0, 1), overlay .32s allow-discrete, display .32s allow-discrete; }
+dialog[open] { display: flex; flex-direction: column; transform: none; }
 dialog:focus { outline: none; }
-dialog::backdrop { background: rgb(5 25 18 / .3); opacity: 0; transition: opacity .25s, overlay .28s allow-discrete, display .28s allow-discrete; }
+dialog::backdrop { background: rgb(5 25 18 / .3); opacity: 0; transition: opacity .3s, overlay .32s allow-discrete, display .32s allow-discrete; }
 dialog[open]::backdrop { opacity: 1; }
 @starting-style {
-    dialog[open] { opacity: 0; transform: translateY(-.5rem) scale(.96); }
+    dialog[open] { transform: translateX(100%); }
     dialog[open]::backdrop { opacity: 0; }
 }
 header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1rem .25rem 1.5rem; }
@@ -91,7 +91,8 @@ h2 { margin: 0; font-size: 1.25rem; font-weight: 650; line-height: 1.75rem; lett
 .search button:hover { background: var(--accent-hover); }
 .search button svg { width: 18px; height: 18px; stroke-width: 2.25; }
 .search input:placeholder-shown ~ button { visibility: hidden; opacity: 0; transform: scale(.8); }
-.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 1rem 1rem; }
+.body { display: flex; flex: 1; min-height: 0; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)); }
+.body > * { flex-shrink: 0; }
 
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .tile { display: flex; height: 100%; flex-direction: column; align-items: center; border-radius: 1.125rem; padding: .875rem .5rem; text-align: center; text-decoration: none; color: inherit; transition: background-color .15s; }
@@ -111,7 +112,9 @@ dialog .list { border: 1px solid var(--line); border-radius: 1.375rem; backgroun
 dialog .desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog .tile { position: relative; }
 
-.extension { margin-top: .75rem; border-radius: 1.375rem; background: #063d2e; padding: 1.125rem; color: #fff; }
+/* Sits at the bottom of the panel when there is room to spare. */
+.body::before { content: ''; order: 1; flex: 1 0 .75rem; }
+.extension { order: 2; border-radius: 1.375rem; background: #063d2e; padding: 1.125rem; color: #fff; }
 .about { display: flex; align-items: center; gap: .875rem; }
 .about .icon { width: 2.75rem; height: 2.75rem; border-radius: .9375rem; background: #a7f3d0; color: #063d2e; }
 h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.375rem; letter-spacing: -.01em; }
@@ -128,12 +131,7 @@ h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.375rem; letter
 .mark { display: inline-flex; width: 1.75rem; height: 1.75rem; align-items: center; justify-content: center; border-radius: 99px; background: rgb(255 255 255 / .18); }
 .mark svg { width: 15px; height: 15px; stroke-width: 2; }
 
-/* On phones the panel comes up from the bottom, within reach of the thumb. */
-@media (max-width: 32rem) {
-    dialog { inset: auto 0 0; width: 100%; max-height: 90dvh; border-width: 1px 0 0; border-radius: 1.75rem 1.75rem 0 0; opacity: 1; transform: translateY(100%); }
-    .body { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
-    @starting-style { dialog[open] { opacity: 1; transform: translateY(100%); } }
-}
+@media (max-width: 24rem) { dialog { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { *, dialog, dialog::backdrop { transition: none; } }
 `;
 
