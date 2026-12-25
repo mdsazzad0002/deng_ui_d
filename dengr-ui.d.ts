@@ -24,6 +24,5 @@ declare global {
     interface HTMLElementTagNameMap {
         'dengr-apps': DengrAppsElement;
         'dengr-services': DengrServicesElement;
-        'dengr-signin': HTMLElement;
     }
 }

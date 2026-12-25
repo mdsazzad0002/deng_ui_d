@@ -2,7 +2,8 @@
 //
 //   <dengr-apps>      grid button that opens the list of services
 //   <dengr-services>  the same list, placed directly on the page
-//   <dengr-signin>    "Sign in with Dengrweb Accounts" button
+//
+// Signing in, button included, belongs to dengrweb/dauth.
 //
 // Each element keeps its styles in a shadow root, so it looks the same on every site.
 
@@ -69,7 +70,7 @@ export const icons = {
 const CSS = `
 :host { display: inline-block; font-family: inherit; --surface: #f3f6f5; --card: #fff; --line: rgb(15 40 32 / .09); --hover: rgb(15 40 32 / .06); --ink: #10201a; --muted: #5b6b64; --accent: #047857; --accent-hover: #065f46; --shadow: 0 1px 2px rgb(15 40 32 / .06); }
 :host([hidden]) { display: none; }
-:host(dengr-services), :host([block]) { display: block; }
+:host(dengr-services) { display: block; }
 .dark { --surface: #111916; --card: #1a2420; --line: rgb(220 255 240 / .09); --hover: rgb(220 255 240 / .08); --ink: #eef5f2; --muted: #9db0a8; --shadow: none; }
 * { box-sizing: border-box; }
 button { font: inherit; cursor: pointer; }
@@ -144,12 +145,6 @@ h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.375rem; letter
 .extension li svg { width: 14px; height: 1.25rem; flex-shrink: 0; color: #6ee7b7; stroke-width: 2.5; }
 .get { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; border-radius: 99px; background: #fff; font-size: .875rem; font-weight: 650; color: #063d2e; text-decoration: none; transition: background-color .15s; }
 .get:hover { background: #d1fae5; }
-
-.signin { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .625rem; border-radius: 99px; background: var(--accent); padding: 0 1.375rem 0 .625rem; font-size: .875rem; font-weight: 600; color: #fff; text-decoration: none; transition: background-color .15s; }
-:host([block]) .signin { display: flex; }
-.signin:hover { background: var(--accent-hover); }
-.mark { display: inline-flex; width: 1.75rem; height: 1.75rem; align-items: center; justify-content: center; border-radius: 99px; background: rgb(255 255 255 / .18); }
-.mark svg { width: 15px; height: 15px; stroke-width: 2; }
 
 @media (max-width: 24rem) { dialog { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { *, dialog, dialog::backdrop { transition: none; } }
@@ -376,18 +371,8 @@ class DengrApps extends ServiceList {
     }
 }
 
-class DengrSignin extends DengrElement {
-    static observedAttributes = ['href', 'label', 'theme'];
-
-    render() {
-        // /auth/dauth/redirect is the route the dengrweb/dauth Laravel package adds.
-        const url = webUrl(this.getAttribute('href') ?? '/auth/dauth/redirect');
-        return [el('a', { class: 'signin', part: 'button', href: url?.href }, el('span', { class: 'mark' }, svg('accounts')), el('span', {}, this.getAttribute('label') ?? 'Sign in with Dengrweb Accounts'))];
-    }
-}
-
 if (globalThis.customElements) {
-    for (const [name, element] of [['dengr-apps', DengrApps], ['dengr-services', DengrServices], ['dengr-signin', DengrSignin]]) {
+    for (const [name, element] of [['dengr-apps', DengrApps], ['dengr-services', DengrServices]]) {
         if (!customElements.get(name)) customElements.define(name, element);
     }
 }
