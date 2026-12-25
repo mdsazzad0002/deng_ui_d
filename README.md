@@ -16,7 +16,7 @@ The Dengrweb services switcher, for any website. Its two tags are standard HTML 
 Paste this into any page. There is nothing to install.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/mdsazzad0002/deng_ui_d@v0.2.0/dengr-ui.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/mdsazzad0002/deng_ui_d@v0.2.1/dengr-ui.js"></script>
 
 <dengr-apps></dengr-apps>
 ```
@@ -42,7 +42,7 @@ Put `dengr-ui.js` in the site's public folder and load it:
 ### npm
 
 ```bash
-npm install github:mdsazzad0002/deng_ui_d#v0.2.0
+npm install github:mdsazzad0002/deng_ui_d#v0.2.1
 ```
 
 Then import it once, in your main script:
@@ -54,7 +54,7 @@ import '@dengrweb/ui';
 This way needs `git` on the machine. Without `git`, install the archive instead:
 
 ```bash
-npm install https://github.com/mdsazzad0002/deng_ui_d/archive/refs/tags/v0.2.0.tar.gz
+npm install https://github.com/mdsazzad0002/deng_ui_d/archive/refs/tags/v0.2.1.tar.gz
 ```
 
 `package-lock.json` will show a `git+ssh://git@github.com/...` address. That is how npm writes GitHub packages. `npm ci` still works without an SSH key.
@@ -235,8 +235,8 @@ Version 0.1 of this package had a `<dengr-signin>` tag. Replace it with one of t
 3. Commit, tag and push:
 
 ```bash
-git tag v0.2.1
-git push origin main v0.2.1
+git tag v0.2.2
+git push origin main v0.2.2
 ```
 
 Composer sites get it with `composer update dengrweb/ui`. npm sites install the new tag. Sites that copied the file, or use the CDN link, change it by hand.

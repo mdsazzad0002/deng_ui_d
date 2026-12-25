@@ -146,6 +146,8 @@ h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.375rem; letter
 .get { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; border-radius: 99px; background: #fff; font-size: .875rem; font-weight: 650; color: #063d2e; text-decoration: none; transition: background-color .15s; }
 .get:hover { background: #d1fae5; }
 
+/* Phones: always three services in a row. */
+@media (max-width: 40rem) { .list ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { padding-inline: .25rem; } }
 @media (max-width: 24rem) { dialog { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { *, dialog, dialog::backdrop { transition: none; } }
 `;
